@@ -1,0 +1,8 @@
+// vim:ft=javascript
+
+ARG_ENABLE("aql", "Enable AQL support", "no");
+
+if (PHP_AQL != "no") {
+	EXTENSION("aql", "aql.c ast_transformer.c", PHP_AQL_SHARED);
+	AC_DEFINE('HAVE_AQL', 1, 'Have AQL support');
+}
